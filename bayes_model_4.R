@@ -1,6 +1,26 @@
 source("cleaning.R")
 source("fun.R")
 
+#Model 4 direct effects (without mediators)-------------------------------------
+direct_model <- '
+    ingroup ~ c1 * political_party + c2 * political_beliefs + age + sex
+'
+
+fit_direct <- sem(direct_model, data = analysis_df)
+summary(fit_direct, standardized = TRUE, rsquare = TRUE)
+
+m_direct <- bf(ingroup ~ political_party + political_beliefs + age + sex)
+
+fit_direct_brms <- brm(
+  formula = m_direct,
+  data = analysis_df,
+  family = gaussian, 
+  chains = 4
+)
+
+summary(fit_direct_brms)
+
+
 #Model 4 political party and orientation on ACT, proto, and ingroup-------------
 act_part_orie_model <- '
     #mediators
