@@ -3,25 +3,23 @@ source("fun.R")
 
 #Model 4 political party and orientation on ACT, proto, and ingroup-------------
 act_part_orie_model <- '
-                       #mediators
-                       prototypicality ~ a1 * Political_Party + a3 * Political.Beliefs + Age + Sex
-                       act ~ a2 * Political_Party + a4 * Political.Beliefs + Age + Sex
-    
-                       ingroup ~ b1 * prototypicality + b2 * act
+    #mediators
+    prototypicality ~ a1 * Political_Party + a3 * Political.Beliefs + Age + Sex
+    act ~ a2 * Political_Party + a4 * Political.Beliefs + Age + Sex
+    ingroup ~ b1 * prototypicality + b2 * act
 
-                       #direct effect
-                       ingroup ~ c1 * Political_Party + c2 * Political.Beliefs + Age + Sex
+    #direct effect
+    ingroup ~ c1 * Political_Party + c2 * Political.Beliefs + Age + Sex
 
-                       #indirect effect
-                       ind_proto_part := a1 * b1
-                       ind_act_part := a2 * b2
+    #indirect effect
+    ind_proto_part := a1 * b1
+    ind_act_part := a2 * b2
+    ind_proto_orie := a3 * b1
+    ind_act_orie := a4 * b2
 
-                       ind_proto_orie := a3 * b1
-                       ind_act_orie := a4 * b2
-
-                       #total effect
-                       total1 := ind_proto_part + ind_act_part + c1
-                       total2 := ind_proto_orie + ind_act_orie + c2
+    #total effect
+    total1 := ind_proto_part + ind_act_part + c1
+    total2 := ind_proto_orie + ind_act_orie + c2
 '
 
 m4_act <- bf(
