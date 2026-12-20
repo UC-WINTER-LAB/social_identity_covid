@@ -22,77 +22,77 @@ drop_acc()
 sil_df <- drop_read_csv("covid19 lockdown surveys/covid_lvl3_identity_leadership.csv") %>%
   
   #Removing Redundant Columns
-  select(-StartDate, 
-         -EndDate, 
-         -ResponseId,
-         -Status, 
-         -IPAddress, 
-         -Progress, 
-         -RecordedDate,
-         -RecipientLastName, 
-         -Duration..in.seconds.,
-         -RecipientFirstName, 
-         -RecipientEmail,
-         -ExternalReference, 
-         -LocationLatitude, 
-         -LocationLongitude, 
-         -DistributionChannel,
-         -UserLanguage,
-         -Q47, #Consent question
-         -Q61) #Empty question
+  dplyr::select(-StartDate, 
+                -EndDate, 
+                -ResponseId,
+                -Status, 
+                -IPAddress, 
+                -Progress, 
+                -RecordedDate,
+                -RecipientLastName, 
+                -Duration..in.seconds.,
+                -RecipientFirstName, 
+                -RecipientEmail,
+                -ExternalReference, 
+                -LocationLatitude, 
+                -LocationLongitude, 
+                -DistributionChannel,
+                -UserLanguage,
+                -Q47, #Consent question
+                -Q61) #Empty question
 
 
 #Creates new dataset with age, gender, ethnicity, political party, political 
 #orientation, conservatism, and ILI, ingroup affiliation
 test_ili <- sil_df[c(2, 4, 6, 13:30, 39:60, 68:82)]
+test_ili <- test_ili[-c(1, 2), ] #remove label rows BEFORE na.omit()
 test_ili[test_ili == ""] <- NA
 test_ili <- na.omit(test_ili)
-
-#remove label rows
-test_ili <- test_ili[-c(1, 2), ]
 
 ###################Recoding####################
 
 test_ili <- test_ili %>%
   
   #Recode conservatism
-  mutate_at(c(4:9), ~as.numeric(recode(., "Strongly Disagree" = 1, "Disagree" = 2, 
-                                       "Somewhat disagree" = 3, "Neutral" = 4, 
-                                       "Somewhat agree" = 5, "Agree" = 6, 
-                                       "Strongly Agree" = 7))) %>%
+  mutate_at(c(4:9), ~as.numeric(dplyr::recode(., "Strongly Disagree" = 1, "Disagree" = 2, 
+                                              "Somewhat disagree" = 3, "Neutral" = 4, 
+                                              "Somewhat agree" = 5, "Agree" = 6, 
+                                              "Strongly Agree" = 7))) %>%
   
   #Recode political orientation (bigger the number, the more conservative)
-  mutate_at(c(22), ~as.numeric(recode(., "Very Liberal" = 1, "Liberal" = 2, 
-                                     "Somewhat liberal" = 3, "Moderate" = 4, 
-                                     "Somewhat conservative" = 5, "Conservative" = 6,
-                                     "Very Conservative" = 7))) %>%
+  mutate_at(c(22), ~as.numeric(dplyr::recode(., "Very Liberal" = 1, "Liberal" = 2, 
+                                             "Somewhat liberal" = 3, "Moderate" = 4, 
+                                             "Somewhat conservative" = 5, "Conservative" = 6,
+                                             "Very Conservative" = 7))) %>%
   
   #Recode political affiliation
-  mutate_at(c(23:27), ~as.numeric(recode(., "Totally Oppose" = 1, "Strongly Oppose" = 2,
-                                       "Oppose" = 3, "Somewhat oppose" = 4, "Weakly oppose" = 5,
-                                       "Neutral/ Neither oppose nor support" = 6, "weakly support" = 7,
-                                       "Somewhat support" = 8, "Support" = 9, "Strongly Support" = 10,
-                                       "Totally Support" = 11))) %>%
+  mutate_at(c(23:27), ~as.numeric(dplyr::recode(., "Totally Oppose" = 1, "Strongly Oppose" = 2,
+                                                "Oppose" = 3, "Somewhat oppose" = 4, "Weakly oppose" = 5,
+                                                "Neutral/ Neither oppose nor support" = 6, "weakly support" = 7,
+                                                "Somewhat support" = 8, "Support" = 9, "Strongly Support" = 10,
+                                                "Totally Support" = 11))) %>%
   
   #Recode ingroup affiliation AND ili AND traditionalism and authoritarianism
-  mutate_at(c(10:21, 28:58), ~as.numeric(recode(., "Strongly disagree" = 1, "Disagree" = 2, 
-                                        "Somewhat disagree" = 3, "Neither agree nor disagree" = 4,
-                                        "Somewhat agree" = 5, "Agree" = 6, "Strongly agree" = 7))) 
+  mutate_at(c(10:21, 28:58), ~as.numeric(dplyr::recode(., "Strongly disagree" = 1, "Disagree" = 2, 
+                                                       "Somewhat disagree" = 3, "Neither agree nor disagree" = 4,
+                                                       "Somewhat agree" = 5, "Agree" = 6, "Strongly agree" = 7))) 
 
 
 ####################Creating Sex and Political Party Variables###############
 
-#First filtering the dataset so only those with >4 response are used = 1710 obs
+#First filtering the dataset so only those with >6 response are used
 test_ili <- test_ili %>%
-  filter(Political.party.sup_1 > 6 | Political.party.sup_2 > 6)
-  
+  dplyr::filter(Political.party.sup_1 > 6 | Political.party.sup_2 > 6)
+
 #Creating the Political Party variable and sex variable
 test_ili <- test_ili %>%
-  mutate(Political_Party = case_when(Political.party.sup_1 > Political.party.sup_2 ~ 'National',
-                                     Political.party.sup_2 > Political.party.sup_1 ~ 'Labour')) %>%
+  dplyr::mutate(Political_Party = case_when(Political.party.sup_1 > Political.party.sup_2 ~ 'National',
+                                            Political.party.sup_2 > Political.party.sup_1 ~ 'Labour',
+                                            TRUE ~ NA_character_)) %>%
   
-  mutate(Sex = case_when(Gender == 'Male' ~ 'Male',
-                         Gender == 'Female' ~ 'Female'))
+  dplyr::mutate(Sex = case_when(Gender == 'Male' ~ 'Male',
+                                Gender == 'Female' ~ 'Female',
+                                TRUE ~ NA_character_))
 
 ###########################CFAS######################################
 
@@ -124,7 +124,7 @@ for (fs in colnames(ili_scores)) {
 
 
 #####################ACT CFA###############
-authority_cols <- select(test_ili, starts_with("ACT.")) %>%
+authority_cols <- dplyr::select(test_ili, starts_with("ACT.")) %>%
   colnames()
 
 authority_cfa <- cfa(
@@ -191,4 +191,10 @@ analysis_df$Age <- as.numeric(analysis_df$Age)
 
 #Cleaning code------------------------------------------------------------------
 analysis_df <- analysis_df %>%
-  janitor::clean_names()
+  janitor::clean_names() %>%
+  dplyr::mutate(
+    political_beliefs_raw = political_beliefs,
+    age_raw = age,
+    political_beliefs = as.numeric(scale(political_beliefs)),
+    age = as.numeric(scale(age))
+  )
