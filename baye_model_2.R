@@ -40,10 +40,14 @@ summary(m2_informed_nz)
 
 post_m2a <- as_draws_df(m2_informed_nz) %>%
   mutate(
-    ind_adv   = b_advancement_political_partyNational * b_ingroup_advancement,
-    ind_proto = b_prototypicality_political_partyNational * b_ingroup_prototypicality,
-    ind_entre = b_entrepreneurship_political_partyNational * b_ingroup_entrepreneurship,
-    ind_imp   = b_impresarioship_political_partyNational * b_ingroup_impresarioship,
+    ind_adv   = b_advancement_political_partyNational * 
+      b_ingroup_advancement,
+    ind_proto = b_prototypicality_political_partyNational * 
+      b_ingroup_prototypicality,
+    ind_entre = b_entrepreneurship_political_partyNational * 
+      b_ingroup_entrepreneurship,
+    ind_imp   = b_impresarioship_political_partyNational * 
+      b_ingroup_impresarioship,
     ind_total = ind_adv + ind_proto + ind_entre + ind_imp,
     direct    = b_ingroup_political_partyNational,
     total     = direct + ind_total
@@ -76,7 +80,8 @@ results_m2a
 
 bayestestR::rope(
   post_m2a %>%
-    dplyr::select(ind_adv, ind_proto, ind_entre, ind_imp, ind_total, direct, total),
+    dplyr::select(ind_adv, ind_proto, ind_entre, ind_imp, 
+                  ind_total, direct, total),
   range = c(-0.05, 0.05)
 )
 
@@ -126,10 +131,14 @@ summary(m2_informed_beliefs)
 
 post_m2b <- as_draws_df(m2_informed_beliefs) %>%
   mutate(
-    ind_adv   = b_advancement_political_beliefs * b_ingroup_advancement,
-    ind_proto = b_prototypicality_political_beliefs * b_ingroup_prototypicality,
-    ind_entre = b_entrepreneurship_political_beliefs * b_ingroup_entrepreneurship,
-    ind_imp   = b_impresarioship_political_beliefs * b_ingroup_impresarioship,
+    ind_adv   = b_advancement_political_beliefs * 
+      b_ingroup_advancement,
+    ind_proto = b_prototypicality_political_beliefs * 
+      b_ingroup_prototypicality,
+    ind_entre = b_entrepreneurship_political_beliefs * 
+      b_ingroup_entrepreneurship,
+    ind_imp   = b_impresarioship_political_beliefs * 
+      b_ingroup_impresarioship,
     ind_total = ind_adv + ind_proto + ind_entre + ind_imp,
     direct    = b_ingroup_political_beliefs,
     total     = direct + ind_total
@@ -156,7 +165,8 @@ results_m2b
 
 bayestestR::rope(
   post_m2b %>%
-    dplyr::select(ind_adv, ind_proto, ind_entre, ind_imp, ind_total, direct, total),
+    dplyr::select(ind_adv, ind_proto, ind_entre, ind_imp, 
+                  ind_total, direct, total),
   range = c(-0.05, 0.05)
 )
 
