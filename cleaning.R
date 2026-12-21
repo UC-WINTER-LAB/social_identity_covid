@@ -130,7 +130,8 @@ leadership.Model <- '
 
   impresarioship =~ ID.leadership_13 + ID.leadership_14 + ID.leadership_15 
   
-  ili =~ 1*prototypicality + 1*advancement + 1*entrepreneurship + 1*impresarioship
+  ili =~ 1*prototypicality + 1*advancement + 1*entrepreneurship +
+  1*impresarioship
 '
 
 leadership_fit <- cfa(leadership.Model, data = test_ili, ordered = TRUE)
